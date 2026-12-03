@@ -1,6 +1,6 @@
 // The guide: the one place for xBLiMPs instructions for language leads and native-speaker
 // contributors, in four pages: Instructions (overview), I'm a Language Lead, I'm a Native Speaker and
-// Advice. Contributors write on the lexical generator (#/contribute); there is no generator on the site. Terms, targets and dates follow Suchir's decisions of 23–24 Nov 2026
+// Advice. The public lexical generator (#/generator) only offers vocabulary; templates are written in each language's sheet. Terms, targets and dates follow Suchir's decisions of 23–24 Nov 2026
 // (template = the unit that counts; slot pattern = the lead's structure). Items still being
 // confirmed are described as pending and never stated as policy.
 
@@ -40,7 +40,7 @@ export function Instructions() {
       </div>
 
       <h2>Languages</h2>
-      <p>Nine languages, one shared method. The Contribute page and these instructions are the same for all of them.</p>
+      <p>Nine languages, one shared method. The lexical generator and these instructions are the same for all of them.</p>
       <Languages />
 
       <h2>Terms</h2>
@@ -135,7 +135,7 @@ export function Lead() {
         <li>Review <b>flagged templates</b> and a <b>sample</b> of each contributor's templates. Automatic checks, deduplication and filtering run centrally.</li>
         <li>Check each sampled template: semantically coherent, every combination natural, ✗ wrong only for the phenomenon, row-internal gender/number consistency, no new structure, varied vocabulary, nothing offensive, copied or AI-generated.</li>
         <li>Decide on contributors' ideas for new structures. If a slot pattern is impossible to complete in your language, fix the slot pattern, not the templates.</li>
-        <li>Contributions from the <a href="#/generator">lexical generator</a> arrive as a ✓ / ✗ example with the phenomenon, notes on other words that work, and the contributor's name. Fold them into your slot pattern in the sheet, or ask the contributor to write the row directly.</li>
+        <li>The <a href="#/generator">lexical generator</a> only offers vocabulary from real sentences; it does not collect or submit anything. Contributors write their templates directly in your language's sheet, with their name in the contributor column.</li>
         <li>Do the <b>final linguistic validation</b> before 11 Dec.</li>
       </ul>
 
@@ -289,7 +289,7 @@ const FAQ: [string, React.ReactNode][] = [
   ['Is the 11 Dec deadline moving?', <>No. 11 Dec stays the project target, with full datasets for every language. Paper draft 18 Dec; ACL submission 4 Jan 2027.</>],
   ['How are contributors paid and credited?', <>Paid batches of 25 templates at £15.50, for paid languages only, in vouchers via the department. One batch or more: acknowledged by name. Co-authorship: about 300 templates agreed in advance, plus an OpenReview account before 11 Dec. Paid contributors cannot be authors.</>],
   ['Do I need a consent form? Can I be paid from my country?', <>These details are still being confirmed. Your language lead will tell you what applies to you, and the answer will be announced in <span className="mono">#cls-xblimps</span>.</>],
-  ['Where do I ask questions?', <>Your language lead first. Methodological questions are settled together in the Wednesday session and in <span className="mono">#cls-xblimps</span>. Sessions are on <a href={MEET_URL} target="_blank" rel="noreferrer">Google Meet</a>; times (UK time) are on the <a href="#/guide">Instructions</a> page.</>],
+  ['Where do I ask questions?', <>Your language lead first. Methodological questions are settled together in the Wednesday session and in <span className="mono">#cls-xblimps</span>. Sessions are on <a href={MEET_URL} target="_blank" rel="noreferrer">Google Meet</a>; times (UK time) are posted in <span className="mono">#cls-xblimps</span> and by your lead.</>],
 ]
 
 export function Advice() {
@@ -335,7 +335,7 @@ export function Advice() {
       <ul>
         <li><b>Contributors:</b> your language lead first, for anything about your slot patterns, your sheet or your templates.</li>
         <li><b>Leads:</b> bring open questions to the Wednesday session or <span className="mono">#cls-xblimps</span>, the single source of truth for decisions, rather than separate direct messages.</li>
-        <li>Session times (UK time) and the Meet link are on the <a href="#/guide">Instructions</a> page.</li>
+        <li>The Meet link is on the <a href="#/guide">Instructions</a> page; session times (UK time) are posted in <span className="mono">#cls-xblimps</span> and by your lead.</li>
       </ul>
 
       <h2>FAQ</h2>

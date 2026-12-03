@@ -60,7 +60,8 @@ export default function Site({ route: raw }: { route: string }) {
 
   return (
     <div className="site cafe" data-theme={theme ?? undefined}>
-      <a href="#main" className="sr-only">Skip to content</a>
+      {/* the router uses the hash, so a plain href="#main" would navigate to Home; move focus instead */}
+      <a href="#main" className="sr-only" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <header className="site-head">
         <div className="site-head-inner">
           <a className="site-brand" href="#/" aria-label="xBLiMPs home">
@@ -77,7 +78,7 @@ export default function Site({ route: raw }: { route: string }) {
         </div>
       </header>
 
-      <main className="site-main" id="main">
+      <main className="site-main" id="main" tabIndex={-1}>
         {lang && <Generator code={lang} />}
         {route === '' && <Home />}
         {route === 'generator' && <Generator code={null} />}

@@ -15,8 +15,8 @@ export const Principle = () => (
   <div className="principle">Preserve the slot pattern, explore what's possible within it.</div>
 )
 
-/** The project languages (ACL 2027 dataset), alphabetical. */
-export const LANGUAGES = ['Afrikaans', 'Basque', 'Catalan', 'English', 'French', 'Persian', 'Spanish', 'Tagalog', 'Welsh']
+/** The project languages, alphabetical (Basque joins in phase 2; see languages.ts). */
+export const LANGUAGES = ['Afrikaans', 'Basque (phase 2)', 'Catalan', 'English', 'French', 'Persian', 'Spanish', 'Tagalog', 'Welsh']
 
 export function Languages() {
   return (
@@ -92,16 +92,9 @@ export function Timeline() {
 export function Sessions() {
   return (
     <>
-      <div className="t-wrap">
-        <table className="t">
-          <thead><tr><th>When (UK time)</th><th>Session</th></tr></thead>
-          <tbody>
-            <tr><td><b>Wed 25 Nov</b>, 09:00–11:00</td><td>Language-lead session</td></tr>
-            <tr><td><b>Fri 27 Nov</b>, 10:00–11:00</td><td>Q&amp;A and template-writing session</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Both on Google Meet: <a href={MEET_URL} target="_blank" rel="noreferrer">meet.google.com/dft-eudu-prg</a>. Methodological questions are settled together in the Wednesday
+      <p>Open Q&amp;A and template-writing sessions for all languages, on Google Meet: <a href={MEET_URL} target="_blank" rel="noreferrer">meet.google.com/dft-eudu-prg</a>.
+        Times are in UK time and are posted in <span className="mono">#cls-xblimps</span> and by your language lead.</p>
+      <p>Methodological questions are settled together in the Wednesday
         session and in <span className="mono">#cls-xblimps</span>, which is the single source of truth for decisions.</p>
     </>
   )
