@@ -165,6 +165,7 @@
   border-radius: 999px; font-size: 14px; z-index: 50; }
 [dir='rtl'] .c-quote { border-left: 0; border-right: 4px solid var(--c-accent-2); }
 .cafe .sr-only { position: absolute; left: -9999px; top: 8px; }
+.cafe .site-main:focus { outline: none; }
 .cafe .sr-only:focus { left: 12px; z-index: 100; background: var(--c-card); padding: 8px 14px; border-radius: 999px; }
 /* buttons win over the generic .cafe a link colour */
 .cafe .c-btn, .cafe .c-btn:hover { color: #fff; }
