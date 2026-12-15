@@ -9,6 +9,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { LANGUAGE_DATA, CENTRAL_CONTACT } from './languages'
 import { Sessions } from './guide/common'
 import { LanguageGrid, Flag } from './Generator'
+import { DATASETS, PROGRESS_LABEL } from './datasets'
 
 // Real pairs: English = the guide's human-written reference row; the others are from the linguists' notes
 // (scripts/seed-data/<code>.json), with their English gloss and explanation.
@@ -193,6 +194,37 @@ export default function Home() {
           <h2 id="phases-h">Built in phases, language by language, towards 182 BLiMPs.</h2>
           <p>Every phase adds new languages and new grammatical tests, so there is always room for yours.</p>
         </div>
+      </section>
+
+      {/* datasets: where each language is, and how a dataset is made (16 Dec 2026) */}
+      <section className="c-section" id="datasets" aria-labelledby="datasets-h">
+        <p className="m-eyebrow">The datasets</p>
+        <h2 id="datasets-h">Where each language is</h2>
+        <p className="m-lede">Each language becomes its own open test set. Phase 1 languages come first; phase 2 follows, and new languages join later phases.</p>
+        <div className="c-grid">
+          {([1, 2] as const).map((ph) => (
+            <div className="c-card" key={ph}>
+              <span className="tag">Phase {ph}</span>
+              <ul className="m-compact" style={{ marginTop: 10 }}>
+                {DATASETS.filter((d) => d.phase === ph).map((d) => (
+                  <li key={d.code}>
+                    <b>{d.name}</b> <span dir="auto" className="c-note">{d.native}</span>{' '}
+                    <span className="m-pill" style={{ fontSize: 12, padding: '2px 10px' }}>{PROGRESS_LABEL[d.progress]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <h3 style={{ marginTop: 28 }}>How a dataset is made</h3>
+        <ol className="m-compact">
+          <li><b>Linguists choose the grammar.</b> The language lead picks about ten grammatical phenomena and designs a slot pattern for each, with one example pair.</li>
+          <li><b>Native speakers write templates.</b> Each template is one sentence pattern with three or four alternatives in every slot, plus the one change that makes it ungrammatical.</li>
+          <li><b>We combine, never invent.</b> The central team combines the alternatives inside each template into every possible minimal pair. Nothing is added that a person did not write, and templates the script cannot read go back to the language lead.</li>
+          <li><b>Native speakers check.</b> Generated pairs are reviewed and filtered before release.</li>
+          <li><b>Open release.</b> Each validated dataset is published openly for researchers, with contributors credited.</li>
+        </ol>
+        <p className="c-note">Read more: <a href="#/guide/native">contributor guide</a> · <a href="#/guide/lead">language lead guide</a> · <a href="https://aclanthology.org/2020.tacl-1.25/" target="_blank" rel="noreferrer">BLiMP (Warstadt et al., 2020)</a></p>
       </section>
 
       {/* languages: ongoing projects vs new languages */}
